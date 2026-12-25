@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piano practice</title>
+<meta name="description" content="Pick a song, follow the notes, and the app moves on when you play them right.">
+<meta name="theme-color" content="#14161b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Noto+Music&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="library">
+  <header class="hero">
+    <h1>What do you want to play?</h1>
+    <form id="search" role="search">
+      <input id="q" type="search" placeholder="Song or artist" autocomplete="off" enterkeyhint="search" aria-label="Search for a song">
+      <button>Search</button>
+    </form>
+    <div class="keystrip" aria-hidden="true"></div>
+  </header>
+  <div class="lists">
+    <section id="results" hidden aria-live="polite"><h2 id="resTitle"></h2><div id="resList"></div></section>
+    <section id="recent" hidden><h2>Keep practising</h2><div id="recentList"></div></section>
+    <section><h2>Starter songs</h2><div id="starter"></div></section>
+    <section class="import"><h2>Your own file</h2>
+      <p>Have a MIDI file of a song? Open it here. It stays on your phone.</p>
+      <label class="btn" for="file">Open MIDI file</label><input id="file" type="file" accept=".mid,.midi,.kar,audio/midi,audio/x-midi">
+    </section>
+  </div>
+</main>
+
+<main id="practice" hidden>
+  <header class="bar">
+    <button id="back" class="icon" aria-label="Back to songs"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ttl"><b id="title"></b><span id="where"></span></div>
+    <button id="mic" aria-label="Microphone"><i id="level"></i><span id="micText">Mic off</span></button>
+    <button id="options" class="icon" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+  </header>
+  <input id="seek" type="range" min="0" value="0" aria-label="Position in the song">
+  <div id="sheet"></div>
+  <div id="prompt" aria-live="polite"><div id="chips"></div><p id="msg"></p></div>
+  <div id="keys">
+    <div id="map" aria-hidden="true"></div>
+    <div id="boards"></div>
+  </div>
+  <nav>
+    <button id="restart">Restart</button>
+    <button id="prev">Back one</button>
+    <button id="hear">Hear it</button>
+    <button id="skip">Skip</button>
+  </nav>
+</main>
+
+<dialog id="opts">
+  <h2>Options</h2>
+  <fieldset><legend>Hands</legend><div class="seg" data-opt="hands"><button value="both">Both</button><button value="right">Right</button><button value="left">Left</button></div></fieldset>
+  <fieldset><legend>Notes</legend><div class="seg" data-opt="easy"><button value="false">Full chords</button><button value="true">One per hand</button></div></fieldset>
+  <fieldset><legend>Letter names</legend><div class="seg" data-opt="names"><button value="true">Show</button><button value="false">Hide</button></div></fieldset>
+  <fieldset><legend>Chords of 3 or more notes</legend><div class="seg" data-opt="strict"><button value="false">One may be missed</button><button value="true">Every note</button></div></fieldset>
+  <fieldset id="partsBox"><legend>Which parts to play</legend>
+    <label>Right hand<select id="pR"></select></label><label>Left hand<select id="pL"></select></label></fieldset>
+  <fieldset id="midiBox"><legend>Piano connected by USB or Bluetooth</legend><button id="midi" class="btn">Connect piano</button><p id="midiMsg">More accurate than the microphone, if your piano supports it.</p></fieldset>
+  <button id="closeOpts" class="btn main">Done</button>
+</dialog>
+
+<dialog id="done">
+  <h2>You played it to the end</h2>
+  <p id="score"></p>
+  <button id="again" class="btn main">Play it again</button>
+  <button id="other" class="btn">Choose another song</button>
+</dialog>
+<script src="midi.js"></script><script src="songs.js"></script><script src="app.js"></script>
+</body>
+</html>
